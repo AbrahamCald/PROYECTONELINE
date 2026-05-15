@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexaPOS | Ventas</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="app-body">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon small">N</div>
+      <h2>NexaPOS</h2>
+    </div>
+
+    <nav class="sidebar-menu">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="clients.html">Clientes</a>
+    <a href="products.html" >Productos</a>
+    <a href="quick-order.html">Orden rápida</a>
+    <a href="sales.html" class="active">Ventas</a>
+    <a href="payments.html">Pagos</a>
+    <a href="inventory.html">Inventario</a>
+    <a href="users.html">Usuarios</a>
+    <a href="settings.html">Configuración</a>
+    </nav>
+  </aside>
+
+  <main class="app-main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn">☰</button>
+
+      <div>
+        <h1>Ventas</h1>
+        <p>Historial de ventas realizadas</p>
+      </div>
+
+      <button class="logout-btn" id="logoutBtn">Cerrar sesión</button>
+    </header>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <span>Total vendido</span>
+        <h2 id="salesTotalAmount">C$ 0.00</h2>
+        <p>Ventas acumuladas</p>
+      </article>
+
+      <article class="stat-card">
+        <span>Ventas registradas</span>
+        <h2 id="salesTotalCount">0</h2>
+        <p>Órdenes finalizadas</p>
+      </article>
+
+      <article class="stat-card">
+        <span>Ticket promedio</span>
+        <h2 id="salesAverageTicket">C$ 0.00</h2>
+        <p>Promedio por venta</p>
+      </article>
+
+      <article class="stat-card">
+        <span>Última venta</span>
+        <h2 id="lastSaleAmount">C$ 0.00</h2>
+        <p id="lastSaleDate">Sin ventas</p>
+      </article>
+    </section>
+
+    <section class="panel-card">
+      <div class="table-header">
+        <div>
+          <h2>Historial</h2>
+          <p>Consulta las ventas guardadas en NexaPOS</p>
+        </div>
+
+        <input type="search" id="saleSearch" placeholder="Buscar por cliente..." />
+      </div>
+
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Número</th>
+              <th>Cliente</th>
+              <th>Fecha</th>
+              <th>Total</th>
+              <th>Recibido</th>
+              <th>Cambio</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="salesTableBody">
+            <tr>
+              <td colspan="7" class="empty-row">No hay ventas registradas.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="saleDetailModal">
+    <div class="modal-card receipt-modal">
+      <div class="modal-header">
+        <h2>Detalle de venta</h2>
+        <button class="modal-close" id="closeSaleDetailModal">×</button>
+      </div>
+
+      <div id="saleDetailContent"></div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

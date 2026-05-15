@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexaPOS | Inventario</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="app-body">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon small">N</div>
+      <h2>NexaPOS</h2>
+    </div>
+
+  <nav class="sidebar-menu">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="clients.html">Clientes</a>
+    <a href="products.html">Productos</a>
+    <a href="quick-order.html">Orden rápida</a>
+    <a href="sales.html">Ventas</a>
+    <a href="payments.html">Pagos</a>
+    <a href="inventory.html"  class="active">Inventario</a>
+    <a href="users.html">Usuarios</a>
+    <a href="settings.html">Configuración</a>
+    </nav>
+
+
+  </aside>
+
+  <main class="app-main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn">☰</button>
+
+      <div>
+        <h1>Inventario</h1>
+        <p>Controla entradas, salidas y ajustes de stock</p>
+      </div>
+
+      <button class="btn-small-primary" id="openInventoryModal">+ Movimiento</button>
+    </header>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <span>Productos</span>
+        <h2 id="inventoryProductsCount">0</h2>
+        <p>Registrados</p>
+      </article>
+
+      <article class="stat-card">
+        <span>Stock total</span>
+        <h2 id="inventoryTotalStock">0</h2>
+        <p>Unidades disponibles</p>
+      </article>
+
+      <article class="stat-card">
+        <span>Stock bajo</span>
+        <h2 id="inventoryLowStock">0</h2>
+        <p>Productos con 5 o menos</p>
+      </article>
+
+      <article class="stat-card">
+        <span>Movimientos</span>
+        <h2 id="inventoryMovementsCount">0</h2>
+        <p>Registros guardados</p>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel-card">
+        <div class="table-header">
+          <div>
+            <h2>Stock actual</h2>
+            <p>Estado del inventario por producto</p>
+          </div>
+
+          <input type="search" id="inventorySearch" placeholder="Buscar producto..." />
+        </div>
+
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryProductsTable">
+              <tr>
+                <td colspan="5" class="empty-row">No hay productos registrados.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2>Movimientos recientes</h2>
+            <p>Entradas, salidas y ajustes manuales</p>
+          </div>
+        </div>
+
+        <div id="inventoryMovementsList" class="recent-activity">
+          <div class="empty-state">
+            <p>No hay movimientos registrados.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="inventoryModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Nuevo movimiento</h2>
+        <button class="modal-close" id="closeInventoryModal">×</button>
+      </div>
+
+      <form id="inventoryForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Producto</label>
+            <select id="inventoryProductSelect" required>
+              <option value="">Selecciona un producto</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Tipo de movimiento</label>
+            <select id="inventoryType" required>
+              <option value="entrada">Entrada</option>
+              <option value="salida">Salida</option>
+              <option value="ajuste">Ajuste exacto</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Cantidad</label>
+            <input type="number" id="inventoryQuantity" min="0" placeholder="0" required />
+          </div>
+
+          <div class="form-group">
+            <label>Motivo</label>
+            <input type="text" id="inventoryReason" placeholder="Ej: Compra, merma, corrección" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">Guardar movimiento</button>
+        <p id="inventoryMessage" class="login-message"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
